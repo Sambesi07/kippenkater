@@ -1,0 +1,11 @@
+# Öffentlich ist nur die App. Entwürfe, Vorlagen und Notizen bleiben auf dem eigenen Rechner.
+/*
+!/app/
+!/.github/
+!/README.md
+!/.gitignore
+!/.gitattributes
+node_modules/
+dist/
+*.log
+.env*

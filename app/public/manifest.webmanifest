@@ -1,0 +1,2 @@
+{ "name": "Kippenkater", "short_name": "Kippenkater", "description": "Schnips dich rauchfrei.", "lang": "de", "categories": ["health", "lifestyle"], "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#d6cbc0", "theme_color": "#d6cbc0",
+  "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }, { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }] }
