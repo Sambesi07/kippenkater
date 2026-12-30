@@ -8,6 +8,7 @@ import { Hotline } from './Alarm.tsx';
 import { useHandyRuhig } from './bewegung.ts';
 import { Installieren } from './Installieren.tsx';
 import { Brief } from './Brief.tsx';
+import { Fassung } from './Fassung.tsx';
 
 export function Einstellungen({ zeigGesten }: { zeigGesten: () => void }) {
   const d = useDaten(), handy = useHandyRuhig(), [weg, setzeWeg] = useState(false);
@@ -26,7 +27,7 @@ export function Einstellungen({ zeigGesten }: { zeigGesten: () => void }) {
     <section><h2>Hilfe</h2><p>Die App ersetzt keine ärztliche Beratung. Bei Beschwerden wende dich an deine Arztpraxis.</p><Hotline /></section>
     <section><h2>Daten löschen</h2><p>Alle Einträge liegen nur auf diesem Gerät. Gelöscht heißt endgültig weg.</p>
       {weg ? <div className="nachfrage"><p>Wirklich alle Einträge und Einstellungen löschen?</p><button className="neben" onClick={() => setzeWeg(false)}>Behalten</button><button className="neben rot" onClick={allesLoeschen}>Alles löschen</button></div> : <button className="neben rot" onClick={() => setzeWeg(true)}>Alle Daten löschen</button>}</section>
-    <p className="leise fassung">Kippenkater, Fassung vom {__STAND__}</p>
+    <Fassung />
   </>;
 }
 function Verbrauch() {

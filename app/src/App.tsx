@@ -14,6 +14,7 @@ import { neueAbzeichen, type Abzeichen } from './spiel.ts';
 import { Emblem } from './Abzeichen.tsx';
 import { Stempel } from './Wochen.tsx';
 import { useRuhig } from './bewegung.ts';
+import { FassungDa } from './Fassung.tsx';
 import { Bewegungsfrage } from './Bewegungsfrage.tsx';
 import { useZurueck } from './geraet.ts';
 
@@ -44,7 +45,7 @@ export function App() {
       {seite === 'fortschritt' && <Fortschritt />}{seite === 'tagebuch' && <Tagebuch />}{seite === 'sparen' && <Sparen kasse={kasse} />}{seite === 'erfolge' && <Erfolge />}{seite === 'einstellungen' && <Einstellungen zeigGesten={() => { aendere({ gesten: false }); geh('smokey'); }} />}
     </main>}
     {seite === 'smokey' && <div className="quer"><img src="./posen/grimmig.webp" alt="" /><p>Halt dein Handy hochkant. So passe ich nicht drauf.</p></div>}
-    <Bewegungsfrage /><Meldung warte={!!schau} oeffne={(woche) => { geh(woche ? 'fortschritt' : 'erfolge'); if (woche) setTimeout(() => document.querySelector('.wochen')?.scrollIntoView({ block: 'center' }), 60); }} />
+    {!schau && <FassungDa />}<Bewegungsfrage /><Meldung warte={!!schau} oeffne={(woche) => { geh(woche ? 'fortschritt' : 'erfolge'); if (woche) setTimeout(() => document.querySelector('.wochen')?.scrollIntoView({ block: 'center' }), 60); }} />
     <nav className="reiter" aria-label="Bereiche" inert={!!schau}>{REITER.map(([s, n]) => <button key={s} aria-current={seite === s ? 'page' : undefined} onClick={() => geh(s)}><Symbol name={s} /><span>{n}</span></button>)}</nav>
   </div>;
 }

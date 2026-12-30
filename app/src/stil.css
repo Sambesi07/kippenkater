@@ -262,7 +262,7 @@ summary { min-height: 44px; display: flex; align-items: center; font-weight: 650
 
 /* Feinschliff: Hinweis zum Installieren, Fassung, Auffangseite */
 .einrichtung .installieren { margin: 14px 0 18px; padding: 16px 18px; border-radius: 20px; background: var(--flaeche); display: grid; gap: 8px; } .einrichtung .installieren h2 { margin: 0; font-size: 19px; }
-.fassung { text-align: center; }
+.fassungda { grid-row: 3; grid-column: 1; align-self: end; z-index: 3; margin: 0 14px 10px; min-height: 52px; padding: 8px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: 18px; background: var(--dunkel); color: var(--papier); text-align: left; box-shadow: 0 8px 24px rgb(16 24 34 / .3); } .fassungda span { color: var(--gold); font-weight: 700; white-space: nowrap; }
 .kaputt { height: 100%; overflow-y: auto; padding: calc(var(--oben) + 40px) 24px 40px; display: grid; gap: 16px; align-content: center; background: #d6cbc0; } .kaputt img { width: 140px; justify-self: center; }
 .quer { display: none; } @media (orientation: landscape) and (max-height: 480px) { .quer { grid-row: 1 / 4; grid-column: 1; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 20px; padding: 20px; background: var(--himmel); font-size: 20px; font-weight: 700; } .quer img { height: min(60vh, 200px); } .quer p { max-width: 260px; } }
 /* Sehr lange eigene Wörter umbrechen statt über den Rand laufen lassen */

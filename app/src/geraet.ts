@@ -1,5 +1,5 @@
 // Was das Handy angeht: Zurück-Taste, Bildschirm wach halten, neue Fassung übernehmen
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 
 let eigen = false;
 /** Zurück-Taste und Wischgeste führen in der App zurück, statt sie zu schließen. Offene Blätter schließen zuerst. */
@@ -22,11 +22,24 @@ export function useWach(an: boolean) {
     hole(); document.addEventListener('visibilitychange', hole); return () => { weg = true; document.removeEventListener('visibilitychange', hole); sperre?.release().catch(() => {}); };
   }, [an]);
 }
-/** Offline-Speicher anmelden. Eine neue Fassung wird übernommen, sobald die App im Hintergrund ist und nichts offen ist. */
+const hoerer = new Set<() => void>(); let neu = false, beruehrt = false;
+const inRuhe = () => !document.querySelector('dialog[open], .einrichtung, .schau, input:focus, textarea:focus');
+/** Offline-Speicher anmelden. Eine neue Fassung wird gleich nach dem Öffnen oder im Hintergrund übernommen, sonst meldet sich ein Knopf. */
 export function offline() {
-  if (!('serviceWorker' in navigator)) return; const sw = navigator.serviceWorker; let hatte = !!sw.controller, neu = false;
-  sw.addEventListener('controllerchange', () => { neu = hatte; hatte = true; });
+  if (!('serviceWorker' in navigator)) return; const sw = navigator.serviceWorker; let hatte = !!sw.controller;
+  addEventListener('pointerdown', () => { beruehrt = true; }, { once: true, capture: true });
+  sw.addEventListener('message', (e) => e.ports[0]?.postMessage('ja'));
+  sw.addEventListener('controllerchange', () => { if (!hatte) { hatte = true; return; } if (!beruehrt && inRuhe()) location.reload(); else { neu = true; hoerer.forEach((h) => h()); } });
   sw.register('./sw.js').then((r) => document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) r.update().catch(() => {}); else if (neu && !document.querySelector('dialog[open], .einrichtung, input:focus, textarea:focus')) location.reload();
+    if (neu && inRuhe()) location.reload(); else if (!document.hidden) r.update().catch(() => {});
   })).catch((e) => console.warn('Offline-Speicher nicht verfügbar', e));
+}
+export const useNeueFassung = () => useSyncExternalStore((h) => { hoerer.add(h); return () => { hoerer.delete(h); }; }, () => neu);
+/** Von Hand suchen. Gibt es etwas Neues, lädt die App es und startet damit neu. */
+export async function sucheFassung(): Promise<'aktuell' | 'fehler'> {
+  try {
+    const r = await navigator.serviceWorker?.getRegistration(); if (neu || !r) { location.reload(); return await new Promise(() => {}); }
+    await r.update(); const s = r.installing ?? r.waiting; if (!s) return neu ? await new Promise(() => location.reload()) : 'aktuell';
+    return await new Promise((fertig) => { const pruefe = () => { if (s.state === 'activated') location.reload(); else if (s.state === 'redundant') fertig('fehler'); }; s.addEventListener('statechange', pruefe); pruefe(); });
+  } catch { return 'fehler'; }
 }
