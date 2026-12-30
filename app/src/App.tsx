@@ -29,7 +29,7 @@ export function App() {
   useEffect(() => { if (!d.eingerichtet) { setze('smokey'); davor.current = 'smokey'; } }, [d.eingerichtet]);
   useZurueck(d.eingerichtet && seite !== 'smokey', () => setze(seite === 'einstellungen' ? davor.current : 'smokey'));
   const still = useRuhig(), himmel = HIMMEL[aktuellesStadium() - 1];
-  useEffect(() => { document.querySelector('meta[name=theme-color]')?.setAttribute('content', himmel); }, [himmel]);
+  useEffect(() => { document.querySelector('meta[name=theme-color]')?.setAttribute('content', himmel); if (d.eingerichtet) document.documentElement.style.setProperty('--himmel', himmel); else document.documentElement.style.removeProperty('--himmel'); }, [himmel, d.eingerichtet]);
   if (!d.eingerichtet) return <><Einrichtung /><Bewegungsfrage /></>;
   const geh = (s: Seite) => { if (seite !== 'einstellungen') davor.current = seite; setze(s); setzeKasse(false); }, name = seite === 'einstellungen' ? 'Einstellungen' : REITER.find((r) => r[0] === seite)![1];
   return <div className={`app ${seite === 'smokey' ? 'auf-szene' : ''} ${schau}`} style={{ '--himmel': himmel } as React.CSSProperties}>
